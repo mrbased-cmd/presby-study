@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Presby Study" />
+  <title>Presby Study — Romans Learn</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #26354d;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.16);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 12px 0 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .title-group h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    .title-group span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button.icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #93c5fd;
+    }
+
+    .badge.familiar {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+
+    .q-text {
+      font-size: 19px;
+      line-height: 1.45;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--card);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-key {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+    }
+
+    .option-btn.correct .option-key {
+      background: var(--green);
+      color: #052e16;
+    }
+
+    .option-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+    }
+
+    .option-btn.wrong .option-key {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.45;
+    }
+
+    .feedback-bar {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .feedback-bar.visible {
+      display: flex;
+    }
+
+    .feedback-msg {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
+
+    .feedback-msg.ok {
+      background: var(--green-soft);
+      color: #86efac;
+    }
+
+    .feedback-msg.err {
+      background: var(--red-soft);
+      color: #fca5a5;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn:active {
+      opacity: 0.9;
+    }
+
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .summary-card.visible {
+      display: flex;
+    }
+
+    .summary-card h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    .summary-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-group">
+        <h1>Romans — Learn</h1>
+        <span id="mode-label">Prompt: Chapter → Summary</span>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="flip-btn" title="Switch prompt direction">Flip</button>
+        <button class="icon-btn" id="reset-btn" title="Reset mastery progress">Reset</button>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-stats">
+        <span id="round-label">Round 1</span>
+        <span id="mastery-label">0 / 17 Mastered</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="quiz-area">
+      <div class="question-card">
+        <div class="q-meta">
+          <span id="q-counter">Question 1 of 7</span>
+          <span class="badge" id="card-status">New</span>
+        </div>
+        <p class="q-text" id="q-text"></p>
+      </div>
+
+      <div class="options" id="options"></div>
+
+      <div class="feedback-bar" id="feedback-bar">
+        <div class="feedback-msg" id="feedback-msg"></div>
+        <button class="primary-btn" id="next-btn">Continue</button>
+      </div>
+    </div>
+
+    <div class="summary-card" id="summary-card">
+      <h2 id="summary-title">Round Complete!</h2>
+      <p id="summary-text"></p>
+      <button class="primary-btn" id="continue-round-btn">Start Next Round</button>
+    </div>
+  </div>
+
+  <script>
+    const CARDS = [
+      {
+        id: "rom-00",
+        term: "Romans: Overview Structure",
+        def: "Rom 1–3: Universal Guilt & Condemnation | Rom 3–5: Justification by Faith Alone & Federal Headship | Rom 6–8: Sanctification, Spiritual Warfare & Assurance | Rom 9–11: Israel, Predestination & Sovereign Election | Rom 12–16: Christian Ethics, Civil Magistrate & Doxology"
+      },
+      {
+        id: "rom-01",
+        term: "Romans 1",
+        def: "Theme of the Gospel (Power of God for salvation to all who believe, 1:16–17); Gentile guilt, suppression of truth in unrighteousness, and idolatry"
+      },
+      {
+        id: "rom-02",
+        term: "Romans 2",
+        def: "Impartiality of God's judgment, the Law written on the heart (general revelation/conscience), and Jewish guilt despite possession of the Law"
+      },
+      {
+        id: "rom-03",
+        term: "Romans 3",
+        def: "Universal depravity and guilt (\"None is righteous\", 3:10–18); Justification by Grace through Faith in Christ as Propitiation (3:21–26)"
+      },
+      {
+        id: "rom-04",
+        term: "Romans 4",
+        def: "Justification by Faith Alone demonstrated through Abraham (faith credited as righteousness before circumcision) and David"
+      },
+      {
+        id: "rom-05",
+        term: "Romans 5",
+        def: "Peace with God through justification; Federal Headship compared: the Two Adams (condemnation in Adam vs. righteousness in Christ)"
+      },
+      {
+        id: "rom-06",
+        term: "Romans 6",
+        def: "Union with Christ in His death and resurrection; death to the dominion of sin, alive to God, and slaves to righteousness"
+      },
+      {
+        id: "rom-07",
+        term: "Romans 7",
+        def: "Release from the Law’s condemnation; the holiness of the Law and the ongoing internal struggle with indwelling sin in the believer"
+      },
+      {
+        id: "rom-08",
+        term: "Romans 8",
+        def: "Life in the Spirit, no condemnation, adoption as sons, groaning of creation, the Golden Chain of Salvation (ordo salutis, 8:29–30), and eternal security"
+      },
+      {
+        id: "rom-09",
+        term: "Romans 9",
+        def: "God's sovereign election and double predestination (Jacob and Esau, the Potter and the clay); God's word to Israel has not failed"
+      },
+      {
+        id: "rom-10",
+        term: "Romans 10",
+        def: "Israel’s rejection of Christ’s righteousness for self-righteousness; the necessity of preaching and hearing the Word for faith (10:14–17)"
+      },
+      {
+        id: "rom-11",
+        term: "Romans 11",
+        def: "The elect Remnant of Israel, the metaphor of the grafted Olive Tree (warning against Gentile pride), and the ultimate salvation and doxology of God's wisdom"
+      },
+      {
+        id: "rom-12",
+        term: "Romans 12",
+        def: "Living sacrifices, renewal of the mind, spiritual gifts in the Body of Christ, and marks of the true Christian life"
+      },
+      {
+        id: "rom-13",
+        term: "Romans 13",
+        def: "Submission to the Civil Magistrate as God's servant with the power of the sword; fulfillment of the moral law through love"
+      },
+      {
+        id: "rom-14",
+        term: "Romans 14",
+        def: "Christian liberty and the weaker brother: principles regarding matters indifferent (adiaphora, food, and special days)"
+      },
+      {
+        id: "rom-15",
+        term: "Romans 15",
+        def: "Bearing with the weak, unity of Jews and Gentiles in praise, Paul’s priestly ministry to the Gentiles, and travel plans to Jerusalem and Rome"
+      },
+      {
+        id: "rom-16",
+        term: "Romans 16",
+        def: "Commendation of Phoebe, personal greetings to the Roman saints, warning against divisive false teachers, and final doxology"
+      }
+    ];
+
+    const STORAGE_KEY = "presby_study_romans_v1";
+    const ROUND_SIZE = 7;
+
+    let state = loadState();
+    let roundQueue = [];
+    let roundIndex = 0;
+    let roundNumber = 1;
+    let roundCorrect = 0;
+    let roundTotal = 0;
+    let answeredCurrent = false;
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.mastery) return saved;
+      } catch (e) {}
+      const mastery = {};
+      CARDS.forEach(c => mastery[c.id] = 0);
+      return { mastery, flip: false };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildRound() {
+      const unmastered = CARDS.filter(c => (state.mastery[c.id] || 0) < 2);
+      if (unmastered.length === 0) {
+        showDeckComplete();
+        return;
+      }
+      const unseen = shuffle(unmastered.filter(c => (state.mastery[c.id] || 0) === 0));
+      const familiar = shuffle(unmastered.filter(c => (state.mastery[c.id] || 0) === 1));
+      roundQueue = [...unseen, ...familiar].slice(0, ROUND_SIZE);
+      roundIndex = 0;
+      roundCorrect = 0;
+      roundTotal = roundQueue.length;
+      document.getElementById("summary-card").classList.remove("visible");
+      document.getElementById("quiz-area").style.display = "block";
+      renderQuestion();
+    }
+
+    function updateProgressUI() {
+      const masteredCount = CARDS.filter(c => (state.mastery[c.id] || 0) >= 2).length;
+      const pct = Math.round((masteredCount / CARDS.length) * 100);
+      document.getElementById("mastery-label").textContent = `${masteredCount} / ${CARDS.length} Mastered`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("round-label").textContent = `Round ${roundNumber}`;
+      document.getElementById("mode-label").textContent = state.flip
+        ? "Prompt: Summary → Chapter"
+        : "Prompt: Chapter → Summary";
+    }
+
+    function renderQuestion() {
+      updateProgressUI();
+      answeredCurrent = false;
+      const card = roundQueue[roundIndex];
+      const level = state.mastery[card.id] || 0;
+
+      document.getElementById("q-counter").textContent = `Question ${roundIndex + 1} of ${roundQueue.length}`;
+      const badge = document.getElementById("card-status");
+      if (level === 0) {
+        badge.textContent = "New";
+        badge.className = "badge";
+      } else {
+        badge.textContent = "Familiar (1/2)";
+        badge.className = "badge familiar";
+      }
+
+      const promptText = state.flip ? card.def : card.term;
+      document.getElementById("q-text").textContent = promptText;
+
+      const others = shuffle(CARDS.filter(c => c.id !== card.id)).slice(0, 3);
+      const choices = shuffle([card, ...others]);
+
+      const optionsEl = document.getElementById("options");
+      optionsEl.innerHTML = "";
+      const keys = ["A", "B", "C", "D"];
+
+      choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.dataset.id = choice.id;
+        const label = state.flip ? choice.term : choice.def;
+        btn.innerHTML = `<span class="option-key">${keys[idx]}</span><span>${escapeHtml(label)}</span>`;
+        btn.addEventListener("click", () => handleAnswer(choice.id, card.id));
+        optionsEl.appendChild(btn);
+      });
+
+      document.getElementById("feedback-bar").classList.remove("visible");
+    }
+
+    function handleAnswer(selectedId, correctId) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const isCorrect = selectedId === correctId;
+      const buttons = document.querySelectorAll(".option-btn");
+
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const id = btn.dataset.id;
+        if (id === correctId) {
+          btn.classList.add("correct");
+        } else if (id === selectedId && !isCorrect) {
+          btn.classList.add("wrong");
+        } else {
+          btn.classList.add("dimmed");
+        }
+      });
+
+      const msgEl = document.getElementById("feedback-msg");
+      if (isCorrect) {
+        roundCorrect++;
+        state.mastery[correctId] = Math.min(2, (state.mastery[correctId] || 0) + 1);
+        msgEl.textContent = state.mastery[correctId] === 2
+          ? "Correct! Card mastered."
+          : "Correct! One more to master.";
+        msgEl.className = "feedback-msg ok";
+      } else {
+        state.mastery[correctId] = 0;
+        roundQueue.push(roundQueue[roundIndex]);
+        msgEl.textContent = "Missed — we'll bring this one back.";
+        msgEl.className = "feedback-msg err";
+      }
+
+      saveState();
+      updateProgressUI();
+      document.getElementById("feedback-bar").classList.add("visible");
+    }
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      roundIndex++;
+      if (roundIndex < roundQueue.length) {
+        renderQuestion();
+      } else {
+        showRoundSummary();
+      }
+    });
+
+    function showRoundSummary() {
+      document.getElementById("quiz-area").style.display = "none";
+      const summary = document.getElementById("summary-card");
+      summary.classList.add("visible");
+
+      const masteredCount = CARDS.filter(c => (state.mastery[c.id] || 0) >= 2).length;
+      if (masteredCount === CARDS.length) {
+        showDeckComplete();
+        return;
+      }
+
+      document.getElementById("summary-title").textContent = `Round ${roundNumber} Complete`;
+      document.getElementById("summary-text").textContent =
+        `You answered ${roundCorrect} of ${roundTotal} initial questions correctly. ${CARDS.length - masteredCount} cards remaining to master.`;
+      const btn = document.getElementById("continue-round-btn");
+      btn.textContent = "Start Next Round";
+      btn.onclick = () => {
+        roundNumber++;
+        buildRound();
+      };
+    }
+
+    function showDeckComplete() {
+      updateProgressUI();
+      document.getElementById("quiz-area").style.display = "none";
+      const summary = document.getElementById("summary-card");
+      summary.classList.add("visible");
+      document.getElementById("summary-title").textContent = "Romans Mastered!";
+      document.getElementById("summary-text").textContent =
+        "You've mastered all 17 Romans cards. Tap below to reset and run through them again.";
+      const btn = document.getElementById("continue-round-btn");
+      btn.textContent = "Study Again (Reset)";
+      btn.onclick = resetProgress;
+    }
+
+    function resetProgress() {
+      CARDS.forEach(c => state.mastery[c.id] = 0);
+      roundNumber = 1;
+      saveState();
+      buildRound();
+    }
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      if (confirm("Reset your Romans mastery progress?")) {
+        resetProgress();
+      }
+    });
+
+    document.getElementById("flip-btn").addEventListener("click", () => {
+      state.flip = !state.flip;
+      saveState();
+      renderQuestion();
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    buildRound();
+  </script>
+</body>
+</html>
