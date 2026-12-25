@@ -74,6 +74,33 @@
       gap: 8px;
     }
 
+    .book-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .book-tab {
+      flex: 1;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .book-tab.active {
+      background: var(--accent-soft);
+      color: #93c5fd;
+      border-color: var(--accent);
+    }
+
     button.icon-btn {
       background: var(--card);
       color: var(--text);
@@ -308,7 +335,7 @@
   <div class="app">
     <header>
       <div class="title-group">
-        <h1>Romans — Learn</h1>
+        <h1>Presby Study — Learn</h1>
         <span id="mode-label">Prompt: Chapter → Summary</span>
       </div>
       <div class="header-actions">
@@ -316,6 +343,13 @@
         <button class="icon-btn" id="reset-btn" title="Reset mastery progress">Reset</button>
       </div>
     </header>
+
+    <div class="book-tabs" id="book-tabs">
+      <button class="book-tab active" data-book="All">All (49)</button>
+      <button class="book-tab" data-book="Genesis">Genesis (20)</button>
+      <button class="book-tab" data-book="Acts">Acts (12)</button>
+      <button class="book-tab" data-book="Romans">Romans (17)</button>
+    </div>
 
     <div class="progress-wrap">
       <div class="progress-stats">
@@ -353,8 +387,205 @@
 
   <script>
     const CARDS = [
+      // GENESIS (20)
       {
-        id: "rom-00",
+        id: "gen-00", book: "Genesis",
+        term: "Genesis: Overview Structure",
+        def: "Gen 1–11: Primeval History (Creation, Fall, Flood, Babel) | Gen 12–50: Patriarchal History (Abraham 12–25, Isaac 21–35, Jacob 25–36, Joseph 37–50)",
+        defClean: "2-Part Macro Structure: Primeval History (Creation, Fall, Flood, Babel) | Patriarchal History (Abraham, Isaac, Jacob, Joseph)"
+      },
+      {
+        id: "gen-01", book: "Genesis",
+        term: "Genesis 1–2",
+        def: "Creation, the Imago Dei, Sabbath rest, and the Covenant of Works / Creation Ordinance (Eden, Marriage)",
+        defClean: "Creation, the Imago Dei, Sabbath rest, and the Covenant of Works / Creation Ordinance (Eden, Marriage)"
+      },
+      {
+        id: "gen-02", book: "Genesis",
+        term: "Genesis 3",
+        def: "The Fall of Man, the Curse, and the Protoevangelium (Gen 3:15, Seed of the woman vs. Seed of the serpent)",
+        defClean: "The Fall of Man, the Curse, and the Protoevangelium (Seed of the woman vs. Seed of the serpent)"
+      },
+      {
+        id: "gen-03", book: "Genesis",
+        term: "Genesis 4–5",
+        def: "Cain murders Abel, the wicked line of Cain vs. the godly line of Seth, and genealogy from Adam to Noah",
+        defClean: "Cain murders Abel, the wicked line of Cain vs. the godly line of Seth, and genealogy from Adam to Noah"
+      },
+      {
+        id: "gen-04", book: "Genesis",
+        term: "Genesis 6–9",
+        def: "Universal wickedness, the Noahic Flood, God's Covenant with Noah, the rainbow sign, and Noah's drunkenness/curse of Canaan",
+        defClean: "Universal wickedness, the Noahic Flood, God's Covenant with Noah, the rainbow sign, and Noah's drunkenness/curse of Canaan"
+      },
+      {
+        id: "gen-05", book: "Genesis",
+        term: "Genesis 10–11",
+        def: "Table of Nations, the Tower of Babel (dispersion of languages), and the genealogy of Shem to Terah/Abram",
+        defClean: "Table of Nations, the Tower of Babel (dispersion of languages), and the genealogy of Shem to Terah/Abram"
+      },
+      {
+        id: "gen-06", book: "Genesis",
+        term: "Genesis 12–14",
+        def: "The Call of Abram (Land, Seed, Blessing), Abram in Egypt, separation from Lot, and rescue of Lot/meeting Melchizedek",
+        defClean: "The Call of Abram (Land, Seed, Blessing), Abram in Egypt, separation from Lot, and rescue of Lot/meeting Melchizedek"
+      },
+      {
+        id: "gen-07", book: "Genesis",
+        term: "Genesis 15",
+        def: "God cuts the unilateral covenant with Abram (\"reckoned to him as righteousness\", passing between the pieces)",
+        defClean: "God cuts the unilateral covenant with Abram (\"reckoned to him as righteousness\", passing between the pieces)"
+      },
+      {
+        id: "gen-08", book: "Genesis",
+        term: "Genesis 16–17",
+        def: "Hagar and birth of Ishmael; Covenant of Circumcision established, Abram renamed Abraham, covenant sign given to household",
+        defClean: "Hagar and birth of Ishmael; Covenant of Circumcision established, Abram renamed Abraham, covenant sign given to household"
+      },
+      {
+        id: "gen-09", book: "Genesis",
+        term: "Genesis 18–20",
+        def: "The Three Visitors, Abraham intercedes for Sodom, destruction of Sodom and Gomorrah, Lot's incest, and Abraham at Gerar",
+        defClean: "The Three Visitors, Abraham intercedes for Sodom, destruction of Sodom and Gomorrah, Lot's incest, and Abraham at Gerar"
+      },
+      {
+        id: "gen-10", book: "Genesis",
+        term: "Genesis 21–23",
+        def: "Birth of Isaac, expulsion of Hagar and Ishmael, the Aqedah (Binding of Isaac / Yahweh-Jireh in Gen 22), and Sarah's death/burial",
+        defClean: "Birth of Isaac, expulsion of Hagar and Ishmael, the Aqedah (Binding of Isaac / Yahweh-Jireh), and Sarah's death/burial"
+      },
+      {
+        id: "gen-11", book: "Genesis",
+        term: "Genesis 24–26",
+        def: "Rebekah chosen for Isaac, Abraham's death, birth of Esau & Jacob (selling birthright), and Isaac in Gerar",
+        defClean: "Rebekah chosen for Isaac, Abraham's death, birth of Esau & Jacob (selling birthright), and Isaac in Gerar"
+      },
+      {
+        id: "gen-12", book: "Genesis",
+        term: "Genesis 27–28",
+        def: "Jacob deceives Isaac for the blessing, Jacob flees to Haran, Jacob's Ladder at Bethel (covenant renewal)",
+        defClean: "Jacob deceives Isaac for the blessing, Jacob flees to Haran, Jacob's Ladder at Bethel (covenant renewal)"
+      },
+      {
+        id: "gen-13", book: "Genesis",
+        term: "Genesis 29–31",
+        def: "Jacob serves Laban for Leah & Rachel, birth of patriarch sons, Laban's deception, and Jacob's flight from Laban",
+        defClean: "Jacob serves Laban for Leah & Rachel, birth of patriarch sons, Laban's deception, and Jacob's flight from Laban"
+      },
+      {
+        id: "gen-14", book: "Genesis",
+        term: "Genesis 32–36",
+        def: "Jacob wrestles with God at Peniel (named Israel), reconciliation with Esau, defilement of Dinah (Gen 34), Bethel return, and Esau’s genealogy (Edom)",
+        defClean: "Jacob wrestles with God at Peniel (named Israel), reconciliation with Esau, defilement of Dinah, Bethel return, and Esau’s genealogy (Edom)"
+      },
+      {
+        id: "gen-15", book: "Genesis",
+        term: "Genesis 37–39",
+        def: "Joseph’s dreams and sale into slavery, Judah and Tamar (Gen 38, Messianic line preservation), and Joseph in Potiphar’s house",
+        defClean: "Joseph’s dreams and sale into slavery, Judah and Tamar (Messianic line preservation), and Joseph in Potiphar’s house"
+      },
+      {
+        id: "gen-16", book: "Genesis",
+        term: "Genesis 40–42",
+        def: "Joseph interprets dreams in prison, elevates to ruler of Egypt over famine, and the first journey of the brothers to Egypt",
+        defClean: "Joseph interprets dreams in prison, elevates to ruler of Egypt over famine, and the first journey of the brothers to Egypt"
+      },
+      {
+        id: "gen-17", book: "Genesis",
+        term: "Genesis 43–45",
+        def: "Second journey to Egypt with Benjamin, Joseph tests his brothers (silver cup), and Joseph reveals his identity to his brothers",
+        defClean: "Second journey to Egypt with Benjamin, Joseph tests his brothers (silver cup), and Joseph reveals his identity to his brothers"
+      },
+      {
+        id: "gen-18", book: "Genesis",
+        term: "Genesis 46–48",
+        def: "Jacob and household migrate to Goshen, administration of the famine, and Jacob adopts and blesses Ephraim & Manasseh",
+        defClean: "Jacob and household migrate to Goshen, administration of the famine, and Jacob adopts and blesses Ephraim & Manasseh"
+      },
+      {
+        id: "gen-19", book: "Genesis",
+        term: "Genesis 49–50",
+        def: "Jacob's prophetic blessings on the 12 tribes (Judah's royal scepter / Shiloh in 49:10), death of Jacob, Joseph's assurance of compatibilist providence (\"God meant it for good\", 50:20), and Joseph's death",
+        defClean: "Jacob's prophetic blessings on the 12 tribes (Judah's royal scepter / Shiloh), death of Jacob, Joseph's assurance of compatibilist providence (\"God meant it for good\"), and Joseph's death"
+      },
+
+      // ACTS (12)
+      {
+        id: "act-00", book: "Acts",
+        term: "Acts: Overview Structure",
+        def: "Acts 1–7: The Church in Jerusalem (Peter & Apostles) | Acts 8–12: The Church in Judea and Samaria (Transition to Gentiles) | Acts 13–28: The Gospel to the Ends of the Earth (Paul's Journeys & Imprisonment)",
+        defClean: "3-Part Geographical Mandate: The Church in Jerusalem (Peter & Apostles) | The Church in Judea and Samaria (Transition to Gentiles) | The Gospel to the Ends of the Earth (Paul's Journeys & Imprisonment)"
+      },
+      {
+        id: "act-01", book: "Acts",
+        term: "Acts 1–2",
+        def: "Ascension & Apostolic Succession (Matthias); Pentecost (Outpouring of Holy Spirit), Peter's Sermon, Covenant Promise to Believers & Seed (2:38–39), First Church Fellowship",
+        defClean: "Ascension & Apostolic Succession (Matthias); Pentecost (Outpouring of Holy Spirit), Peter's Sermon, Covenant Promise to Believers & Seed, First Church Fellowship"
+      },
+      {
+        id: "act-02", book: "Acts",
+        term: "Acts 3–5",
+        def: "Healing of the Lame Man, Peter's Second Sermon, Boldness Before the Sanhedrin, Ananias & Sapphira, Apostles Persecuted & \"We must obey God rather than men\"",
+        defClean: "Healing of the Lame Man, Peter's Second Sermon, Boldness Before the Sanhedrin, Ananias & Sapphira, Apostles Persecuted & \"We must obey God rather than men\""
+      },
+      {
+        id: "act-03", book: "Acts",
+        term: "Acts 6–7",
+        def: "Institution of the Diaconate (Seven Chosen); Stephen’s Redemptive-Historical Defense Before the Sanhedrin and Martyrdom",
+        defClean: "Institution of the Diaconate (Seven Chosen); Stephen’s Redemptive-Historical Defense Before the Sanhedrin and Martyrdom"
+      },
+      {
+        id: "act-04", book: "Acts",
+        term: "Acts 8–9",
+        def: "Philip in Samaria and the Ethiopian Eunuch; Saul’s Conversion on the Damascus Road and Peter’s Healing of Aeneas & Dorcas",
+        defClean: "Philip in Samaria and the Ethiopian Eunuch; Saul’s Conversion on the Damascus Road and Peter’s Healing of Aeneas & Dorcas"
+      },
+      {
+        id: "act-05", book: "Acts",
+        term: "Acts 10–12",
+        def: "Cornelius & the Vision of Clean/Unclean (Gentile Inclusion); Antioch Church Founded; Peter Delivered from Prison & Death of Herod Agrippa I",
+        defClean: "Cornelius & the Vision of Clean/Unclean (Gentile Inclusion); Antioch Church Founded; Peter Delivered from Prison & Death of Herod Agrippa I"
+      },
+      {
+        id: "act-06", book: "Acts",
+        term: "Acts 13–14",
+        def: "Paul’s First Missionary Journey (Cyprus, Pisidian Antioch, Iconium, Lystra, Derbe); Appointment of Elders in Every Church (14:23)",
+        defClean: "Paul’s First Missionary Journey (Cyprus, Pisidian Antioch, Iconium, Lystra, Derbe); Appointment of Elders in Every Church"
+      },
+      {
+        id: "act-07", book: "Acts",
+        term: "Acts 15",
+        def: "The Jerusalem Council: Defense of Justification by Faith vs. Judaizers (Model for Synodical/Presbyterian Church Government)",
+        defClean: "The Jerusalem Council: Defense of Justification by Faith vs. Judaizers (Model for Synodical/Presbyterian Church Government)"
+      },
+      {
+        id: "act-08", book: "Acts",
+        term: "Acts 16–18",
+        def: "Paul’s Second Missionary Journey: Philippi (Lydia, Jailer & Household Baptism), Bereans, Athens (Areopagus / Mars Hill, Natural Theology), and Corinth",
+        defClean: "Paul’s Second Missionary Journey: Philippi (Lydia, Jailer & Household Baptism), Bereans, Athens (Areopagus / Mars Hill, Natural Theology), and Corinth"
+      },
+      {
+        id: "act-09", book: "Acts",
+        term: "Acts 18:23–21:16",
+        def: "Paul’s Third Missionary Journey: Ephesus (Disciples of John, Riot of Silversmiths), Farewell Address to the Ephesian Elders at Miletus (Acts 20: Whole Counsel of God, Church Bought with Blood)",
+        defClean: "Paul’s Third Missionary Journey: Ephesus (Disciples of John, Riot of Silversmiths), Farewell Address to the Ephesian Elders at Miletus (Whole Counsel of God, Church Bought with Blood)"
+      },
+      {
+        id: "act-10", book: "Acts",
+        term: "Acts 21:17–26:32",
+        def: "Paul Arrested in Jerusalem; Trials Before the Sanhedrin, Felix, Festus, and King Agrippa (\"I appeal to Caesar\")",
+        defClean: "Paul Arrested in Jerusalem; Trials Before the Sanhedrin, Felix, Festus, and King Agrippa (\"I appeal to Caesar\")"
+      },
+      {
+        id: "act-11", book: "Acts",
+        term: "Acts 27–28",
+        def: "Voyage to Rome, Shipwreck at Malta, Arrival in Rome, and Paul Preaching the Kingdom of God Unhindered Under House Arrest",
+        defClean: "Voyage to Rome, Shipwreck at Malta, Arrival in Rome, and Paul Preaching the Kingdom of God Unhindered Under House Arrest"
+      },
+
+      // ROMANS (17)
+      {
+        id: "rom-00", book: "Romans",
         term: "Romans: Overview Structure",
         def: "Rom 1–3: Universal Guilt & Condemnation | Rom 3–5: Justification by Faith Alone & Federal Headship | Rom 6–8: Sanctification, Spiritual Warfare & Assurance | Rom 9–11: Israel, Predestination & Sovereign Election | Rom 12–16: Christian Ethics, Civil Magistrate & Doxology",
         defClean: "5-Part Macro Structure: Universal Guilt & Condemnation | Justification by Faith Alone & Federal Headship | Sanctification, Spiritual Warfare & Assurance | Israel, Predestination & Sovereign Election | Christian Ethics, Civil Magistrate & Doxology"
@@ -471,11 +702,19 @@
     function loadState() {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (saved && saved.mastery) return saved;
+        if (saved && saved.mastery) {
+          if (!saved.book) saved.book = "All";
+          return saved;
+        }
       } catch (e) {}
       const mastery = {};
       CARDS.forEach(c => mastery[c.id] = 0);
-      return { mastery, flip: false };
+      return { mastery, flip: false, book: "All" };
+    }
+
+    function getActiveCards() {
+      if (state.book === "All") return CARDS;
+      return CARDS.filter(c => (c.book || "Romans") === state.book);
     }
 
     function saveState() {
@@ -492,7 +731,8 @@
     }
 
     function buildRound() {
-      const unmastered = CARDS.filter(c => (state.mastery[c.id] || 0) < 2);
+      const active = getActiveCards();
+      const unmastered = active.filter(c => (state.mastery[c.id] || 0) < 2);
       if (unmastered.length === 0) {
         showDeckComplete();
         return;
@@ -509,14 +749,18 @@
     }
 
     function updateProgressUI() {
-      const masteredCount = CARDS.filter(c => (state.mastery[c.id] || 0) >= 2).length;
-      const pct = Math.round((masteredCount / CARDS.length) * 100);
-      document.getElementById("mastery-label").textContent = `${masteredCount} / ${CARDS.length} Mastered`;
+      const active = getActiveCards();
+      const masteredCount = active.filter(c => (state.mastery[c.id] || 0) >= 2).length;
+      const pct = Math.round((masteredCount / active.length) * 100);
+      document.getElementById("mastery-label").textContent = `${masteredCount} / ${active.length} Mastered`;
       document.getElementById("progress-fill").style.width = `${pct}%`;
       document.getElementById("round-label").textContent = `Round ${roundNumber}`;
       document.getElementById("mode-label").textContent = state.flip
         ? "Prompt: Summary → Chapter"
         : "Prompt: Chapter → Summary";
+      document.querySelectorAll(".book-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.dataset.book === state.book);
+      });
     }
 
     function renderQuestion() {
@@ -538,7 +782,9 @@
       const promptText = state.flip ? card.defClean : card.term;
       document.getElementById("q-text").textContent = promptText;
 
-      const others = shuffle(CARDS.filter(c => c.id !== card.id)).slice(0, 3);
+      const cardBook = card.book || "Romans";
+      const sameBookPool = CARDS.filter(c => c.id !== card.id && (c.book || "Romans") === cardBook);
+      const others = shuffle(sameBookPool).slice(0, 3);
       const choices = shuffle([card, ...others]);
 
       const optionsEl = document.getElementById("options");
@@ -611,15 +857,16 @@
       const summary = document.getElementById("summary-card");
       summary.classList.add("visible");
 
-      const masteredCount = CARDS.filter(c => (state.mastery[c.id] || 0) >= 2).length;
-      if (masteredCount === CARDS.length) {
+      const active = getActiveCards();
+      const masteredCount = active.filter(c => (state.mastery[c.id] || 0) >= 2).length;
+      if (masteredCount === active.length) {
         showDeckComplete();
         return;
       }
 
       document.getElementById("summary-title").textContent = `Round ${roundNumber} Complete`;
       document.getElementById("summary-text").textContent =
-        `You answered ${roundCorrect} of ${roundTotal} initial questions correctly. ${CARDS.length - masteredCount} cards remaining to master.`;
+        `You answered ${roundCorrect} of ${roundTotal} initial questions correctly. ${active.length - masteredCount} cards remaining to master.`;
       const btn = document.getElementById("continue-round-btn");
       btn.textContent = "Start Next Round";
       btn.onclick = () => {
@@ -630,28 +877,40 @@
 
     function showDeckComplete() {
       updateProgressUI();
+      const active = getActiveCards();
+      const label = state.book === "All" ? "All Books" : state.book;
       document.getElementById("quiz-area").style.display = "none";
       const summary = document.getElementById("summary-card");
       summary.classList.add("visible");
-      document.getElementById("summary-title").textContent = "Romans Mastered!";
+      document.getElementById("summary-title").textContent = `${label} Mastered!`;
       document.getElementById("summary-text").textContent =
-        "You've mastered all 17 Romans cards. Tap below to reset and run through them again.";
+        `You've mastered all ${active.length} ${label} cards. Tap below to reset and run through them again.`;
       const btn = document.getElementById("continue-round-btn");
       btn.textContent = "Study Again (Reset)";
       btn.onclick = resetProgress;
     }
 
     function resetProgress() {
-      CARDS.forEach(c => state.mastery[c.id] = 0);
+      getActiveCards().forEach(c => state.mastery[c.id] = 0);
       roundNumber = 1;
       saveState();
       buildRound();
     }
 
     document.getElementById("reset-btn").addEventListener("click", () => {
-      if (confirm("Reset your Romans mastery progress?")) {
+      const label = state.book === "All" ? "all" : state.book;
+      if (confirm(`Reset your ${label} mastery progress?`)) {
         resetProgress();
       }
+    });
+
+    document.querySelectorAll(".book-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.book = tab.dataset.book;
+        roundNumber = 1;
+        saveState();
+        buildRound();
+      });
     });
 
     document.getElementById("flip-btn").addEventListener("click", () => {
